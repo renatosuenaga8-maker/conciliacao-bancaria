@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:04,030
+Fechar o mês e o saldo do banco não bater com a planilha?
+
+2
+00:00:04,030 --> 00:00:07,000
+Eu vou te mostrar como achar cada centavo.
+
+3
+00:00:07,000 --> 00:00:11,528
+Esta é uma conciliação bancária com inteligência artificial.
+
+4
+00:00:11,528 --> 00:00:15,000
+Ela coloca o extrato e a planilha lado a lado.
+
+5
+00:00:15,000 --> 00:00:25,000
+Na primeira aba, você envia o extrato do banco, em OFX, CSV ou PDF, e a planilha
+de contas a receber e a pagar.
+
+6
+00:00:25,000 --> 00:00:28,289
+Em segundos, ela casa os lançamentos.
+
+7
+00:00:28,289 --> 00:00:33,000
+Os casos difíceis vão para a inteligência artificial.
+
+8
+00:00:33,000 --> 00:00:38,236
+Na aba Revisar ficam os pares com alguma dúvida, como um nome abreviado.
+
+9
+00:00:38,236 --> 00:00:41,000
+Você confere e responde se está certo.
+
+10
+00:00:41,000 --> 00:00:49,000
+Em Conciliados está tudo o que bateu: o lote da maquininha, as taxas, as parcelas,
+os juros e os pagamentos agrupados.
+
+11
+00:00:49,000 --> 00:00:51,770
+Em Pendências fica o que resolver.
+
+12
+00:00:51,770 --> 00:00:54,704
+Uma tarifa que não está na planilha.
+
+13
+00:00:54,704 --> 00:00:57,067
+Uma conta lançada duas vezes.
+
+14
+00:00:57,067 --> 00:01:00,000
+Um cliente que pagou R$ 450 a menos.
+
+15
+00:01:00,000 --> 00:01:10,000
+E no Painel você vê o caminho do saldo previsto até o saldo do banco, item por
+item, fechando no centavo.
+
+16
+00:01:10,000 --> 00:01:16,000
+Tudo sai num Excel, pronto para mandar para a contabilidade.
+
+17
+00:01:16,000 --> 00:01:20,680
+Nos testes com 250 meses diferentes, acertou 99,97%.
+
+18
+00:01:20,680 --> 00:01:25,000
+Posso adaptar para o seu banco e a sua planilha.
+
