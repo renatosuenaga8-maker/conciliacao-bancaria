@@ -1,75 +1,75 @@
 1
-00:00:00,000 --> 00:00:04,030
+00:00:01,980 --> 00:00:08,940
 Fechar o mês e o saldo do banco não bater com a planilha?
 
 2
-00:00:04,030 --> 00:00:07,000
+00:00:08,058 --> 00:00:11,840
 Eu vou te mostrar como achar cada centavo.
 
 3
-00:00:07,000 --> 00:00:11,528
+00:00:14,560 --> 00:00:18,724
 Esta é uma conciliação bancária com inteligência artificial.
 
 4
-00:00:11,528 --> 00:00:15,000
+00:00:18,240 --> 00:00:21,710
 Ela coloca o extrato e a planilha lado a lado.
 
 5
-00:00:15,000 --> 00:00:25,000
+00:00:23,390 --> 00:00:33,580
 Na primeira aba, você envia o extrato do banco, em OFX, CSV ou PDF, e a planilha
 de contas a receber e a pagar.
 
 6
-00:00:25,000 --> 00:00:28,289
+00:00:35,270 --> 00:00:37,941
 Em segundos, ela casa os lançamentos.
 
 7
-00:00:28,289 --> 00:00:33,000
+00:00:37,691 --> 00:00:41,410
 Os casos difíceis vão para a inteligência artificial.
 
 8
-00:00:33,000 --> 00:00:38,236
+00:00:42,960 --> 00:00:48,001
 Na aba Revisar ficam os pares com alguma dúvida, como um nome abreviado.
 
 9
-00:00:38,236 --> 00:00:41,000
+00:00:47,751 --> 00:00:50,530
 Você confere e responde se está certo.
 
 10
-00:00:41,000 --> 00:00:49,000
+00:00:51,470 --> 00:00:59,030
 Em Conciliados está tudo o que bateu: o lote da maquininha, as taxas, as parcelas,
 os juros e os pagamentos agrupados.
 
 11
-00:00:49,000 --> 00:00:51,770
+00:01:00,320 --> 00:01:02,616
 Em Pendências fica o que resolver.
 
 12
-00:00:51,770 --> 00:00:54,704
+00:01:02,366 --> 00:01:05,403
 Uma tarifa que não está na planilha.
 
 13
-00:00:54,704 --> 00:00:57,067
+00:01:05,153 --> 00:01:07,149
 Uma conta lançada duas vezes.
 
 14
-00:00:57,067 --> 00:01:00,000
+00:01:06,899 --> 00:01:10,760
 Um cliente que pagou R$ 450 a menos.
 
 15
-00:01:00,000 --> 00:01:10,000
+00:01:11,960 --> 00:01:19,560
 E no Painel você vê o caminho do saldo previsto até o saldo do banco, item por
 item, fechando no centavo.
 
 16
-00:01:10,000 --> 00:01:16,000
+00:01:21,670 --> 00:01:25,950
 Tudo sai num Excel, pronto para mandar para a contabilidade.
 
 17
-00:01:16,000 --> 00:01:20,680
+00:01:27,050 --> 00:01:33,994
 Nos testes com 250 meses diferentes, acertou 99,97%.
 
 18
-00:01:20,680 --> 00:01:25,000
+00:01:33,530 --> 00:01:36,780
 Posso adaptar para o seu banco e a sua planilha.
 
