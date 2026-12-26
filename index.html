@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliação bancária com IA</title>
+<meta name="claude:search" content="Ferramenta de conciliação bancária para pequenas empresas: a pessoa envia o extrato do banco (OFX, CSV ou PDF) e a planilha de contas a receber e a pagar (Excel ou CSV), e a página casa os lançamentos, entende depósitos da maquininha em lote, taxas de cartão, parcelas, multa e juros, descontos, pagamentos agrupados e parciais, e explica cada pendência e a diferença de saldo. Inclui dados de exemplo fictícios e exportação para Excel. Visual de instrumento de precisão: alumínio e grafite, números em fonte monoespaçada e um ponteiro laranja que mostra a diferença de saldo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="#enviar"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect x="1" y="2" width="12" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="2" width="12" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8h4M5 12h4M19 8h4M19 12h4" stroke="currentColor" stroke-width="2"/><path d="M14 0v20" stroke="var(--ponteiro)" stroke-width="2"/></svg>Conciliação</a>
+    <nav class="abas scroll" aria-label="Seções">
+      <a href="#enviar" data-aba="enviar">Enviar</a>
+      <a href="#revisar" data-aba="revisar">Revisar <span class="cont" id="cont-revisar" hidden></span></a>
+      <a href="#conciliados" data-aba="conciliados">Conciliados <span class="cont neutro" id="cont-conciliados" hidden></span></a>
+      <a href="#pendencias" data-aba="pendencias">Pendências <span class="cont" id="cont-pendencias" hidden></span></a>
+      <a href="#painel" data-aba="painel">Painel</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ENVIAR -->
+  <section id="v-enviar" class="vista" data-vista="enviar">
+    <div class="heroi">
+      <div class="heroi-dentro">
+        <div class="intro">
+          <h1>O extrato e a planilha, lado a lado. A diferença explicada no centavo.</h1>
+          <p>Envie o extrato do banco e a planilha de contas a receber e a pagar. A conciliação casa os lançamentos, entende os depósitos da maquininha, as taxas, as parcelas, os juros e os pagamentos agrupados, e mostra só o que precisa de atenção.</p>
+          <div class="acoes-enviar">
+            <button class="botao principal" id="btn-exemplos" type="button">Testar com os exemplos</button>
+            <span class="nota">Loja fictícia, dezembro de 2026: 35 lançamentos no banco e 41 contas na planilha.</span>
+          </div>
+          <p class="modo" id="modo-ia"><span class="ponto"></span> <span id="modo-ia-texto">Verificando a IA…</span></p>
+          <button class="botao" id="btn-ia" type="button" hidden>Analisar as pendências com o Claude</button>
+        </div>
+        <div class="entradas">
+          <label class="soltar" id="soltar-extrato" for="arq-extrato">
+            <input type="file" id="arq-extrato" accept=".ofx,.csv,.pdf,.txt">
+            <span class="passo">A</span>
+            <strong>Extrato do banco</strong>
+            <span>OFX, CSV ou PDF · arraste ou toque para escolher</span>
+            <em class="estado" id="est-extrato"></em>
+          </label>
+          <label class="soltar" id="soltar-planilha" for="arq-planilha">
+            <input type="file" id="arq-planilha" accept=".xlsx,.csv" multiple>
+            <span class="passo">B</span>
+            <strong>Planilha da loja</strong>
+            <span>Excel ou CSV · contas a receber e a pagar · um ou mais arquivos</span>
+            <em class="estado" id="est-planilha"></em>
+          </label>
+        </div>
+      </div>
+      <div class="escala" aria-hidden="true">
+        <span class="lado">Banco</span>
+        <div class="regua"><i class="agulha"></i><b class="leitura" id="leitura-escala">diferença sem explicação: —</b></div>
+        <span class="lado">Planilha</span>
+      </div>
+    </div>
+
+    <aside class="guia" id="guia" hidden aria-labelledby="guia-titulo">
+      <div class="guia-topo"><h2 id="guia-titulo">Como funciona, em 5 passos</h2><button class="botao" type="button" id="btn-guia-ok">Entendi</button></div>
+      <ol class="guia-passos">
+        <li><b>1</b><strong>Enviar</strong><span>Toque em "Testar com os exemplos" ou envie o seu extrato e a sua planilha.</span></li>
+        <li><b>2</b><strong>Revisar</strong><span>Confira os pares com alguma dúvida e responda se estão certos.</span></li>
+        <li><b>3</b><strong>Conciliados</strong><span>Veja o que bateu: maquininha, taxas, parcelas, juros, pagamentos agrupados.</span></li>
+        <li><b>4</b><strong>Pendências</strong><span>O que sobrou, com o motivo e o que fazer em cada item.</span></li>
+        <li><b>5</b><strong>Painel</strong><span>O saldo explicado no centavo e a planilha em Excel.</span></li>
+      </ol>
+      <p class="nota" id="guia-ia"></p>
+    </aside>
+    <div class="ajustes" id="ajustes" hidden>
+      <details id="det-colunas">
+        <summary>Colunas reconhecidas na planilha</summary>
+        <p class="nota">Confira se cada coluna foi entendida. Mudou alguma, a conciliação refaz na hora.</p>
+        <div id="colunas"></div>
+      </details>
+      <details>
+        <summary>Taxas da maquininha</summary>
+        <div class="taxas">
+          <label>Débito (%)<input id="tx-debito" inputmode="decimal"></label>
+          <label>Crédito à vista (%)<input id="tx-credito" inputmode="decimal"></label>
+          <label>Crédito parcelado (% por parcela)<input id="tx-parcelado" inputmode="decimal"></label>
+          <button class="botao" type="button" id="btn-taxas">Aplicar</button>
+        </div>
+        <p class="nota">Débito cai no dia útil seguinte, em lote; crédito em 30 dias, cada parcela 30 dias depois da anterior.</p>
+      </details>
+      <div class="acoes"><button class="botao" type="button" id="btn-limpar">Começar de novo</button><span class="nota" id="msg-enviar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- REVISAR -->
+  <section id="v-revisar" class="vista" data-vista="revisar" hidden>
+    <div class="cabeca"><h2>Revisar</h2></div>
+    <p class="vazio" id="rev-vazio">Envie o extrato e a planilha, ou teste com os exemplos.</p>
+    <div id="rev-corpo" hidden>
+      <p class="aviso-rev">Estes pares provavelmente estão certos, mas têm algum detalhe diferente, como nome abreviado, valor diferente ou pagamento agrupado. Confira cada um antes de fechar a conciliação. O que estiver certo vai para Conciliados; o que você desfizer vai para Pendências.</p>
+      <div class="pend-barra"><span id="rev-conta"></span><button class="botao principal" type="button" id="btn-todos-certos">Todos estão certos</button></div>
+      <ul class="pend revisar" id="rev-lista"></ul>
+      <p class="vazio" id="rev-fim" hidden></p>
+    </div>
+  </section>
+
+  <!-- CONCILIADOS -->
+  <section id="v-conciliados" class="vista" data-vista="conciliados" hidden>
+    <div class="cabeca"><h2>Conciliados</h2></div>
+    <p class="vazio" id="conc-vazio">Envie o extrato e a planilha, ou teste com os exemplos.</p>
+    <div class="resumo-linha" id="conc-resumo"></div>
+    <div id="conc-corpo" hidden>
+      <p class="nota bat-nota">O que bateu: casado pelas regras sem dúvida (mesmo valor e data, lote da maquininha, parcela do cartão, taxa), revisado por você ou juntado à mão. Nada para fazer aqui.</p>
+      <div class="scroll tabela-caixa" id="conc-caixa">
+        <table class="tabela" id="conc-tabela">
+          <thead><tr><th class="name">No banco</th><th class="num">Valor</th><th>Na planilha</th><th class="num">Valor</th><th>Como casou</th><th class="num">Diferença</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDÊNCIAS -->
+  <section id="v-pendencias" class="vista" data-vista="pendencias" hidden>
+    <div class="cabeca"><h2>Pendências: o que resolver</h2><div class="filtros"><span class="nota">O que sobrou, com o motivo e o que fazer. Revise e marque cada item.</span><button class="botao principal" id="btn-ia-pend" type="button" hidden>Analisar com o Claude</button></div></div>
+    <p class="vazio" id="pend-vazio">As pendências aparecem depois da conciliação.</p>
+    <div id="pend-corpo" hidden>
+      <div class="pend-barra" id="pend-barra">
+        <span id="rev-texto"></span>
+        <button class="botao principal" type="button" id="btn-revisar-todas">Marcar todas como revisadas</button>
+        <button class="botao" type="button" id="btn-modo-juntar">Juntar à mão</button>
+      </div>
+      <div class="manual" id="manual" hidden>
+        <span id="manual-texto"></span>
+        <button class="botao principal" type="button" id="btn-manual">Juntar os marcados</button>
+        <button class="botao" type="button" id="btn-manual-limpar">Cancelar</button>
+      </div>
+      <div class="grupos">
+        <div class="grupo"><h3>Só no banco <span class="nota" id="n-banco"></span></h3><ul class="pend" id="pend-banco"></ul></div>
+        <div class="grupo"><h3>Só na planilha <span class="nota" id="n-planilha"></span></h3><ul class="pend" id="pend-planilha"></ul></div>
+      </div>
+      <div class="grupo"><h3>Valores que não batem</h3><ul class="pend" id="pend-valores"></ul></div>
+      <div class="grupo"><h3>Para os próximos meses</h3><ul class="pend leve" id="pend-futuro"></ul></div>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="v-painel" class="vista" data-vista="painel" hidden>
+    <div class="cabeca"><h2 id="painel-titulo">Painel</h2><div class="filtros"><span class="nota" id="msg-painel" aria-live="polite"></span><button class="botao principal" type="button" id="btn-excel">Baixar Excel</button></div></div>
+    <p class="vazio" id="painel-vazio">O painel aparece depois da conciliação.</p>
+    <div id="painel-corpo" hidden>
+      <div class="atalhos" id="painel-atalhos"></div>
+      <div class="numeros" id="painel-numeros"></div>
+      <div class="painel">
+        <div class="bloco largo" id="bloco-precisao" hidden><h3>Precisão nos exemplos</h3><p class="nota">Comparado com a resposta certa, guardada junto com os dados fictícios.</p><div class="precisao" id="precisao"></div></div>
+        <div class="bloco"><h3>Do saldo previsto ao saldo do banco</h3><p class="nota" id="ponte-nota"></p><p class="nota legenda">Vermelho tirou dinheiro do saldo previsto; verde colocou.</p><div class="ponte" id="ponte"></div></div>
+        <div class="bloco"><h3>Como os lançamentos foram casados</h3><div class="barras" id="painel-tipos"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>Tudo roda no próprio navegador: os arquivos não saem do computador de quem usa.</span>
+  <span>Dados de exemplo fictícios</span>
+</footer>
+
+<dialog id="dialogo"><form method="dialog"><p id="dialogo-texto"></p><div class="acoes"><button class="botao" value="nao">Cancelar</button><button class="botao principal" value="sim" id="dialogo-sim">Confirmar</button></div></form></dialog>
+
+<script src="js/util.js"></script>
+<script src="js/xlsx-mini.js"></script>
+<script src="js/leitura.js"></script>
+<script src="js/conciliador.js"></script>
+<script src="config/instrucoes.js" onerror="this.remove()"></script>
+<script src="js/ia.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

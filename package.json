@@ -1,0 +1,17 @@
+{
+  "name": "conciliacao-bancaria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conciliação bancária com IA: casa o extrato do banco (OFX, CSV ou PDF) com a planilha da loja e explica cada pendência.",
+  "scripts": {
+    "test": "node teste/avaliar.mjs exemplos && node teste/teste-ia.mjs && node teste/teste-telas.mjs",
+    "start": "node servidor/servidor.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "pdfjs-dist": "6.5.438"
+  }
+}
