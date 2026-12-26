@@ -1,0 +1,31 @@
+﻿ID;Data da venda;Cliente;Forma;Parcelas;Valor total (R$);Vencimento;Documento;Observação
+R01;02/12/2026;Ana Paula Souza;Pix;1;189,90;02/12/2026;;
+R02;03/12/2026;João Pereira Lima;Pix;1;74,50;03/12/2026;;
+R03;05/12/2026;Maria Silva de Oliveira;Pix;1;89,90;05/12/2026;;
+R04;05/12/2026;Carlos Eduardo Ramos;Pix;1;89,90;05/12/2026;;
+R05;07/12/2026;Consumidor balcão;Débito;1;45,00;;;
+R06;07/12/2026;Consumidor balcão;Débito;1;120,00;;;
+R07;07/12/2026;Consumidor balcão;Débito;1;62,90;;;
+R08;14/12/2026;Consumidor balcão;Débito;1;39,90;;;
+R09;14/12/2026;Consumidor balcão;Débito;1;210,00;;;
+R10;10/11/2026;Consumidor balcão;Crédito;1;350,00;;;
+R11;05/11/2026;Consumidor balcão;Crédito;3;897,00;;;jogo de panelas em 3x
+R12;25/11/2026;Mercadinho Modelo Ltda;Boleto;1;1.200,00;10/12/2026;Boleto 000123;venda no atacado
+R13;27/11/2026;Padaria Exemplo Ltda;Boleto;1;450,00;12/12/2026;Fatura 0451;
+R14;04/12/2026;Padaria Exemplo Ltda;Boleto;1;380,00;19/12/2026;Fatura 0467;
+R15;30/11/2026;Escola Modelo;Boleto;1;900,00;15/12/2026;Boleto 000131;kit de cozinha
+R16;11/12/2026;Buffet Exemplo Eventos;TED;1;1.540,00;20/12/2026;Pedido 2290;
+R17;22/12/2026;Fernanda Costa;Pix;1;59,90;22/12/2026;;
+R18;22/12/2026;Fernanda Costa;Pix;1;59,90;22/12/2026;;
+R19;09/12/2026;Roberto Alves;Boleto;1;230,00;23/12/2026;Boleto 000138;
+R20;20/11/2026;Consumidor balcão;Crédito;1;129,90;;;
+R21;09/12/2026;Lucas Martins;Pix;1;149,00;09/12/2026;;
+R22;11/12/2026;Patrícia Gomes;Pix;1;236,80;11/12/2026;;
+R23;19/12/2026;Bruno Carvalho;Pix;1;98,70;19/12/2026;;
+R24;23/12/2026;Camila Rocha;Pix;1;312,40;23/12/2026;;
+R25;24/12/2026;Diego Nunes;Pix;1;64,90;24/12/2026;;
+R26;21/12/2026;Consumidor balcão;Débito;1;79,90;;;
+R27;21/12/2026;Consumidor balcão;Débito;1;155,00;;;
+R28;21/12/2026;Consumidor balcão;Débito;1;48,50;;;
+R29;30/11/2026;Consumidor balcão;Crédito;1;510,00;;;
+R30;28/10/2026;Consumidor balcão;Crédito;3;600,00;;;liquidificador + batedeira em 3x

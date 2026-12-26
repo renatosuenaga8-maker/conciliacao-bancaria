@@ -1,0 +1,672 @@
+{
+ "loja": {
+  "razao": "Casa Exemplo Utilidades Ltda (fictícia)",
+  "banco": "Banco Exemplo (999)",
+  "agencia": "0001",
+  "conta": "12345-6",
+  "saldo_inicial": "8450.00",
+  "periodo": [
+   "2026-12-01",
+   "2026-12-31"
+  ],
+  "taxas_maquininha": {
+   "debito": "1,49% (D+1, em lote por dia)",
+   "credito1x": "3,19% (D+30)",
+   "parcelado": "3,99% por parcela (cada parcela a cada 30 dias)"
+  }
+ },
+ "saldo_final_banco": "5187.75",
+ "conciliados": [
+  {
+   "banco": [
+    "B02"
+   ],
+   "planilha": [
+    "R01"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e mesma data."
+  },
+  {
+   "banco": [
+    "B03"
+   ],
+   "planilha": [
+    "R02"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data; nome abreviado no banco."
+  },
+  {
+   "banco": [
+    "B05"
+   ],
+   "planilha": [
+    "R03"
+   ],
+   "tipo": "empate_valor",
+   "resolvido_por": "ia",
+   "motivo": "Dois Pix de R$ 89,90 no mesmo dia; o nome \"MARIA S OLIVEIRA\" decide."
+  },
+  {
+   "banco": [
+    "B06"
+   ],
+   "planilha": [
+    "R04"
+   ],
+   "tipo": "empate_valor",
+   "resolvido_por": "ia",
+   "motivo": "Dois Pix de R$ 89,90; as iniciais \"C E RAMOS\" apontam para Carlos Eduardo Ramos, um dia depois."
+  },
+  {
+   "banco": [
+    "B09"
+   ],
+   "planilha": [
+    "R05",
+    "R06",
+    "R07"
+   ],
+   "tipo": "lote_debito",
+   "resolvido_por": "codigo",
+   "motivo": "3 vendas no débito de 07/12 (R$ 227,90) depositadas juntas em 08/12, menos 1,49% de taxa (R$ 3,40)."
+  },
+  {
+   "banco": [
+    "B17"
+   ],
+   "planilha": [
+    "R08",
+    "R09"
+   ],
+   "tipo": "lote_debito",
+   "resolvido_por": "codigo",
+   "motivo": "2 vendas no débito de 14/12 (R$ 249,90) depositadas em 15/12, menos taxa de R$ 3,72."
+  },
+  {
+   "banco": [
+    "B28"
+   ],
+   "planilha": [
+    "R26",
+    "R27",
+    "R28"
+   ],
+   "tipo": "lote_debito",
+   "resolvido_por": "codigo",
+   "motivo": "3 vendas no débito de 21/12 (R$ 283,40) depositadas em 22/12, menos taxa de R$ 4,22."
+  },
+  {
+   "banco": [
+    "B11"
+   ],
+   "planilha": [
+    "R10"
+   ],
+   "tipo": "credito_taxa",
+   "resolvido_por": "codigo",
+   "motivo": "Venda de 10/11 no crédito à vista, paga 30 dias depois, menos 3,19% (R$ 11,17)."
+  },
+  {
+   "banco": [
+    "B25"
+   ],
+   "planilha": [
+    "R20"
+   ],
+   "tipo": "credito_taxa",
+   "resolvido_por": "codigo",
+   "motivo": "Venda de 20/11, paga em 21/12, menos taxa de R$ 4,14."
+  },
+  {
+   "banco": [
+    "B34"
+   ],
+   "planilha": [
+    "R29"
+   ],
+   "tipo": "credito_taxa",
+   "resolvido_por": "codigo",
+   "motivo": "Venda de 30/11, paga em 30/12, menos taxa de R$ 16,27."
+  },
+  {
+   "banco": [
+    "B08"
+   ],
+   "planilha": [
+    "R11"
+   ],
+   "tipo": "parcela",
+   "resolvido_por": "codigo",
+   "motivo": "Parcela 1 de 3 da venda de R$ 897,00 (05/11): R$ 299,00 menos 3,99%. Faltam 2 parcelas, previstas para jan e fev."
+  },
+  {
+   "banco": [
+    "B32"
+   ],
+   "planilha": [
+    "R30"
+   ],
+   "tipo": "parcela",
+   "resolvido_por": "codigo",
+   "motivo": "Parcela 2 de 3 da venda de R$ 600,00 (28/10): R$ 200,00 menos 3,99%; caiu no domingo e entrou na segunda."
+  },
+  {
+   "banco": [
+    "B20"
+   ],
+   "planilha": [
+    "R12"
+   ],
+   "tipo": "multa_juros",
+   "resolvido_por": "codigo",
+   "motivo": "Boleto de R$ 1.200,00 pago 7 dias atrasado: multa de 2% (R$ 24,00) e juros de 1% ao mês (R$ 2,80)."
+  },
+  {
+   "banco": [
+    "B22"
+   ],
+   "planilha": [
+    "R13",
+    "R14"
+   ],
+   "tipo": "agrupado",
+   "resolvido_por": "ia",
+   "motivo": "A Padaria pagou as faturas 0451 e 0467 num Pix só (R$ 450,00 + R$ 380,00)."
+  },
+  {
+   "banco": [
+    "B18"
+   ],
+   "planilha": [
+    "R15"
+   ],
+   "tipo": "parcial",
+   "resolvido_por": "ia",
+   "motivo": "A Escola pagou R$ 450,00 de um boleto de R$ 900,00. Faltam R$ 450,00 para cobrar."
+  },
+  {
+   "banco": [
+    "B24"
+   ],
+   "planilha": [
+    "R16"
+   ],
+   "tipo": "sem_nome",
+   "resolvido_por": "ia",
+   "motivo": "A TED não traz nome, mas o valor é único (R$ 1.540,00) e chega um dia depois do vencimento de domingo."
+  },
+  {
+   "banco": [
+    "B29"
+   ],
+   "planilha": [
+    "R17"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B10"
+   ],
+   "planilha": [
+    "R21"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B15"
+   ],
+   "planilha": [
+    "R22"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B23"
+   ],
+   "planilha": [
+    "R23"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data (sábado)."
+  },
+  {
+   "banco": [
+    "B30"
+   ],
+   "planilha": [
+    "R24"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B31"
+   ],
+   "planilha": [
+    "R25"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B07"
+   ],
+   "planilha": [
+    "P01"
+   ],
+   "tipo": "data_diferente",
+   "resolvido_por": "codigo",
+   "motivo": "Aluguel vencia no sábado (05/12) e foi pago na segunda (07/12)."
+  },
+  {
+   "banco": [
+    "B12"
+   ],
+   "planilha": [
+    "P02"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B14"
+   ],
+   "planilha": [
+    "P03"
+   ],
+   "tipo": "desconto",
+   "resolvido_por": "codigo",
+   "motivo": "Boleto de R$ 2.480,00 pago 4 dias antes com 2% de desconto (R$ 49,60)."
+  },
+  {
+   "banco": [
+    "B19"
+   ],
+   "planilha": [
+    "P04",
+    "P05"
+   ],
+   "tipo": "agrupado",
+   "resolvido_por": "ia",
+   "motivo": "Duas notas da Embalagens Exemplo (R$ 315,00 + R$ 285,00) pagas num Pix só."
+  },
+  {
+   "banco": [
+    "B04"
+   ],
+   "planilha": [
+    "P06"
+   ],
+   "tipo": "data_diferente",
+   "resolvido_por": "codigo",
+   "motivo": "Salário previsto para 05/12, pago um dia antes; nome abreviado no banco."
+  },
+  {
+   "banco": [
+    "B13"
+   ],
+   "planilha": [
+    "P07"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B26"
+   ],
+   "planilha": [
+    "P08"
+   ],
+   "tipo": "exato",
+   "resolvido_por": "codigo",
+   "motivo": "Mesmo valor e data."
+  },
+  {
+   "banco": [
+    "B27"
+   ],
+   "planilha": [
+    "P09"
+   ],
+   "tipo": "data_diferente",
+   "resolvido_por": "codigo",
+   "motivo": "Vencia no domingo (20/12) e foi pago na segunda."
+  },
+  {
+   "banco": [
+    "B16"
+   ],
+   "planilha": [
+    "P10"
+   ],
+   "tipo": "divergencia",
+   "resolvido_por": "ia",
+   "motivo": "O banco debitou R$ 178,40 e a planilha diz R$ 187,40: provável erro de digitação (dígitos trocados). Corrigir a planilha."
+  }
+ ],
+ "so_no_banco": [
+  {
+   "banco": "B01",
+   "motivo": "Tarifa mensal do banco, não lançada na planilha.",
+   "acao": "Lançar como despesa bancária."
+  },
+  {
+   "banco": "B21",
+   "motivo": "Tarifa cobrada pelo banco ao receber o boleto do Mercadinho.",
+   "acao": "Lançar como despesa bancária."
+  },
+  {
+   "banco": "B33",
+   "motivo": "O cliente contestou a venda de R$ 129,90 de 20/11 (R20), e a maquininha descontou o valor.",
+   "acao": "Lançar o estorno e verificar a contestação com a maquininha.",
+   "relacionado": "R20"
+  },
+  {
+   "banco": "B35",
+   "motivo": "Rendimento da aplicação automática da conta.",
+   "acao": "Lançar como receita financeira."
+  }
+ ],
+ "so_na_planilha": [
+  {
+   "planilha": "R18",
+   "motivo": "Repete o Pix de Fernanda Costa (R17): mesmo valor, data e cliente, e o banco só recebeu um.",
+   "acao": "Conferir e apagar a linha duplicada."
+  },
+  {
+   "planilha": "R19",
+   "motivo": "Boleto de Roberto Alves venceu em 23/12 e não entrou no banco.",
+   "acao": "Cobrar o cliente."
+  },
+  {
+   "planilha": "P11",
+   "motivo": "Marcado como pago, mas nenhum débito de R$ 350,00 saiu da conta.",
+   "acao": "Conferir se o Pix foi feito de outra conta ou ficou pendente."
+  }
+ ],
+ "saldos_parciais": [
+  {
+   "planilha": "R15",
+   "falta_receber": "450.00"
+  }
+ ],
+ "parcelas_futuras": [
+  {
+   "planilha": "R11",
+   "parcelas_restantes": 2
+  },
+  {
+   "planilha": "R30",
+   "parcelas_restantes": 1
+  }
+ ],
+ "extrato": [
+  {
+   "id": "B01",
+   "data": "2026-12-01",
+   "historico": "TARIFA PACOTE SERVICOS",
+   "documento": "",
+   "valor": "-54.90"
+  },
+  {
+   "id": "B02",
+   "data": "2026-12-02",
+   "historico": "PIX RECEBIDO ANA PAULA SOUZA",
+   "documento": "E999202612020002",
+   "valor": "189.90"
+  },
+  {
+   "id": "B03",
+   "data": "2026-12-03",
+   "historico": "PIX RECEBIDO JOAO P LIMA",
+   "documento": "E999202612030003",
+   "valor": "74.50"
+  },
+  {
+   "id": "B04",
+   "data": "2026-12-04",
+   "historico": "PIX ENVIADO JULIANA M SANTOS",
+   "documento": "E999202612040004",
+   "valor": "-2100.00"
+  },
+  {
+   "id": "B05",
+   "data": "2026-12-05",
+   "historico": "PIX RECEBIDO MARIA S OLIVEIRA",
+   "documento": "E999202612050005",
+   "valor": "89.90"
+  },
+  {
+   "id": "B06",
+   "data": "2026-12-06",
+   "historico": "PIX RECEBIDO C E RAMOS",
+   "documento": "E999202612060006",
+   "valor": "89.90"
+  },
+  {
+   "id": "B07",
+   "data": "2026-12-07",
+   "historico": "PAGTO BOLETO IMOBILIARIA EXEMPLO",
+   "documento": "",
+   "valor": "-3200.00"
+  },
+  {
+   "id": "B08",
+   "data": "2026-12-07",
+   "historico": "CREDEXEMPLO CREDITO PARC",
+   "documento": "",
+   "valor": "287.07"
+  },
+  {
+   "id": "B09",
+   "data": "2026-12-08",
+   "historico": "CREDEXEMPLO DEBITO LOTE 0712",
+   "documento": "",
+   "valor": "224.50"
+  },
+  {
+   "id": "B10",
+   "data": "2026-12-09",
+   "historico": "PIX RECEBIDO LUCAS MARTINS",
+   "documento": "E999202612090010",
+   "valor": "149.00"
+  },
+  {
+   "id": "B11",
+   "data": "2026-12-10",
+   "historico": "CREDEXEMPLO CREDITO",
+   "documento": "",
+   "valor": "338.83"
+  },
+  {
+   "id": "B12",
+   "data": "2026-12-10",
+   "historico": "DEB AUTOMATICO ENERGIA MODELO",
+   "documento": "",
+   "valor": "-412.37"
+  },
+  {
+   "id": "B13",
+   "data": "2026-12-10",
+   "historico": "PAGTO BOLETO CONTABILIDADE MODELO",
+   "documento": "",
+   "valor": "-600.00"
+  },
+  {
+   "id": "B14",
+   "data": "2026-12-11",
+   "historico": "PAGTO BOLETO DISTRIBUIDORA EXEMPLO",
+   "documento": "",
+   "valor": "-2430.40"
+  },
+  {
+   "id": "B15",
+   "data": "2026-12-11",
+   "historico": "PIX RECEBIDO PATRICIA GOMES",
+   "documento": "E999202612110015",
+   "valor": "236.80"
+  },
+  {
+   "id": "B16",
+   "data": "2026-12-14",
+   "historico": "DEB AUTOMATICO AGUA MODELO",
+   "documento": "",
+   "valor": "-178.40"
+  },
+  {
+   "id": "B17",
+   "data": "2026-12-15",
+   "historico": "CREDEXEMPLO DEBITO LOTE 1412",
+   "documento": "",
+   "valor": "246.18"
+  },
+  {
+   "id": "B18",
+   "data": "2026-12-15",
+   "historico": "PIX RECEBIDO ESCOLA MODELO",
+   "documento": "E999202612150018",
+   "valor": "450.00"
+  },
+  {
+   "id": "B19",
+   "data": "2026-12-16",
+   "historico": "PIX ENVIADO EMBALAGENS EXEMPLO",
+   "documento": "E999202612160019",
+   "valor": "-600.00"
+  },
+  {
+   "id": "B20",
+   "data": "2026-12-17",
+   "historico": "LIQUIDACAO BOLETO 000123 MERCADINHO MOD",
+   "documento": "",
+   "valor": "1226.80"
+  },
+  {
+   "id": "B21",
+   "data": "2026-12-17",
+   "historico": "TARIFA LIQUIDACAO BOLETO",
+   "documento": "",
+   "valor": "-3.50"
+  },
+  {
+   "id": "B22",
+   "data": "2026-12-18",
+   "historico": "PIX RECEBIDO PADARIA EXEMPLO LTDA",
+   "documento": "E999202612180022",
+   "valor": "830.00"
+  },
+  {
+   "id": "B23",
+   "data": "2026-12-19",
+   "historico": "PIX RECEBIDO BRUNO CARVALHO",
+   "documento": "E999202612190023",
+   "valor": "98.70"
+  },
+  {
+   "id": "B24",
+   "data": "2026-12-21",
+   "historico": "TED RECEBIDA 341 0457 000098765",
+   "documento": "",
+   "valor": "1540.00"
+  },
+  {
+   "id": "B25",
+   "data": "2026-12-21",
+   "historico": "CREDEXEMPLO CREDITO",
+   "documento": "",
+   "valor": "125.76"
+  },
+  {
+   "id": "B26",
+   "data": "2026-12-21",
+   "historico": "PAGTO DAS SIMPLES NACIONAL",
+   "documento": "",
+   "valor": "-1035.22"
+  },
+  {
+   "id": "B27",
+   "data": "2026-12-21",
+   "historico": "PAGTO BOLETO NETMODELO TELECOM",
+   "documento": "",
+   "valor": "-129.90"
+  },
+  {
+   "id": "B28",
+   "data": "2026-12-22",
+   "historico": "CREDEXEMPLO DEBITO LOTE 2112",
+   "documento": "",
+   "valor": "279.18"
+  },
+  {
+   "id": "B29",
+   "data": "2026-12-22",
+   "historico": "PIX RECEBIDO FERNANDA COSTA",
+   "documento": "E999202612220029",
+   "valor": "59.90"
+  },
+  {
+   "id": "B30",
+   "data": "2026-12-23",
+   "historico": "PIX RECEBIDO CAMILA ROCHA",
+   "documento": "E999202612230030",
+   "valor": "312.40"
+  },
+  {
+   "id": "B31",
+   "data": "2026-12-24",
+   "historico": "PIX RECEBIDO DIEGO NUNES",
+   "documento": "E999202612240031",
+   "valor": "64.90"
+  },
+  {
+   "id": "B32",
+   "data": "2026-12-28",
+   "historico": "CREDEXEMPLO CREDITO PARC",
+   "documento": "",
+   "valor": "192.02"
+  },
+  {
+   "id": "B33",
+   "data": "2026-12-28",
+   "historico": "CREDEXEMPLO ESTORNO CONTESTACAO",
+   "documento": "",
+   "valor": "-129.90"
+  },
+  {
+   "id": "B34",
+   "data": "2026-12-30",
+   "historico": "CREDEXEMPLO CREDITO",
+   "documento": "",
+   "valor": "493.73"
+  },
+  {
+   "id": "B35",
+   "data": "2026-12-31",
+   "historico": "RENDIMENTO APLIC AUTOMATICA",
+   "documento": "",
+   "valor": "12.37"
+  }
+ ]
+}

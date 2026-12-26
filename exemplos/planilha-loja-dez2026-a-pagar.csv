@@ -1,0 +1,12 @@
+﻿ID;Fornecedor;Descrição;Documento;Vencimento;Valor (R$);Forma;Status
+P01;Imobiliária Exemplo;Aluguel da loja;Boleto dez/26;05/12/2026;3.200,00;Boleto;Pago
+P02;Companhia Elétrica Modelo;Energia elétrica;Conta nov/26;10/12/2026;412,37;Débito automático;Pago
+P03;Distribuidora Exemplo;Compra de mercadorias;NF 5512;15/12/2026;2.480,00;Boleto;Pago
+P04;Embalagens Exemplo;Sacolas e caixas;NF 1021;16/12/2026;315,00;Pix;Pago
+P05;Embalagens Exemplo;Papel de presente;NF 1034;16/12/2026;285,00;Pix;Pago
+P06;Juliana Martins Santos;Salário de novembro;Folha nov/26;05/12/2026;2.100,00;Pix;Pago
+P07;Contabilidade Modelo;Honorários contábeis;Boleto 7781;10/12/2026;600,00;Boleto;Pago
+P08;Simples Nacional;Imposto DAS nov/26;DAS 11/2026;21/12/2026;1.035,22;Boleto;Pago
+P09;NetModelo Telecom;Internet da loja;Fatura dez/26;20/12/2026;129,90;Boleto;Pago
+P10;Água Modelo Saneamento;Conta de água;Conta nov/26;14/12/2026;187,40;Débito automático;Pago
+P11;Gráfica Exemplo;Panfletos de Natal;Pedido 334;28/12/2026;350,00;Pix;Pago
