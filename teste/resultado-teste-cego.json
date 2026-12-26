@@ -1,0 +1,19 @@
+{
+ "meses": 5,
+ "sementes": "71-75",
+ "formatos": "extrato OFX, CSV e PDF x planilha XLSX e CSV",
+ "regras": {
+  "combinacoes": 30,
+  "perfeitas": 30,
+  "paresCertos": 978,
+  "paresTotal": 1152,
+  "paresErrados": 0
+ },
+ "regras+heuristica": {
+  "combinacoes": 30,
+  "perfeitas": 30,
+  "paresCertos": 1152,
+  "paresTotal": 1152,
+  "paresErrados": 0
+ }
+}
