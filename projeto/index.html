@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliação bancária com IA</title>
+<meta name="description" content="Estudo de caso de uma conciliação bancária com IA: o extrato do banco e a planilha da empresa casados automaticamente, com a diferença do saldo explicada no centavo.">
+<meta property="og:title" content="Conciliação bancária com IA">
+<meta property="og:description" content="O extrato do banco e a planilha da empresa casados automaticamente, com a diferença do saldo explicada no centavo.">
+<meta property="og:image" content="../docs/capa-1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);--painel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ececee);--cinza:light-dark(#5d6068,#9a9ea7);
+  --linha:light-dark(#d2d4d8,#2d3035);--grafite:#141517;--ponteiro:#ff4f00;--ponteiro-escuro:light-dark(#c43c00,#ff7a3d);--ok:light-dark(#127a4a,#4cc98a);
+  --mono:'Geist Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ponteiro);outline-offset:3px}
+.faixa{max-width:1180px;margin:0 auto;padding:0 32px}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,62px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:16px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}
+.topo{background:var(--grafite);color:#ececee}
+.regua{height:22px;background:repeating-linear-gradient(90deg,#464a50 0 1px,transparent 1px 16px);background-size:16px 12px;background-repeat:repeat-x;position:relative}
+.regua::after{content:"";position:absolute;left:50%;top:0;width:3px;height:22px;background:var(--ponteiro)}
+.topo .marca{padding:18px 0 0;color:#9a9ea7;font-weight:500;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:36px 0 64px}
+.hero .lead{font-size:20px;color:#c9ccd2;margin-top:18px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.botao{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid currentColor;border-radius:4px;text-decoration:none;font-weight:500}
+.botao.principal{background:var(--ponteiro);border-color:var(--ponteiro);color:#fff}
+.botao.principal:hover{background:#e04500}
+.topo .botao:not(.principal){color:#ececee;border-color:#6a7079}
+.capa{border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+main section{padding:56px 0;border-bottom:1px solid var(--linha)}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--painel);border:1px solid var(--linha);border-radius:6px}
+.numero{padding:22px 24px;border-left:1px solid var(--linha)}.numero:first-child{border-left:0}
+.numero b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.1;margin-bottom:6px}
+.numero.destaque b{color:var(--ponteiro-escuro)}
+.numero span{color:var(--cinza);font-size:15px}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.passos li{background:var(--painel);border:1px solid var(--linha);border-top:3px solid var(--ponteiro);border-radius:6px;padding:16px 16px 18px}
+.passos b{display:block;font-family:var(--mono);font-size:28px;color:var(--ponteiro-escuro);line-height:1;margin-bottom:8px}
+.passos strong{display:block;font-weight:600;margin-bottom:4px}
+.passos span{display:block;color:var(--cinza);font-size:15px;line-height:1.5}
+.barras{margin-top:20px;display:grid;gap:10px}
+.barra{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9em;gap:14px;align-items:center;font-size:15px}
+.barra .trilho{height:12px;background:light-dark(#dcdee2,#2a2d31);border-radius:2px;position:relative;overflow:hidden}
+.barra .trilho i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.barra .v{font-family:var(--mono);text-align:right;white-space:nowrap}
+.nota{color:var(--cinza);font-size:15px}
+.exemplo{background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:22px 24px}
+.exemplo code{font-family:var(--mono);font-size:15px}
+.exemplo .soma{font-family:var(--mono);font-size:15px;background:light-dark(#f4f5f6,#24272b);padding:10px 14px;border-radius:4px;margin:10px 0}
+.telas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:10px}
+.telas figure{margin:0}
+.telas img{border:1px solid var(--linha);border-radius:6px;background:#fff}
+.telas figcaption{font-size:15px;color:var(--cinza);margin-top:8px}
+.telas figcaption b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--linha);border-radius:4px;padding:4px 10px;font-size:15px;background:var(--painel)}
+.cta{background:var(--grafite);color:#ececee;padding:60px 0}
+.cta p{color:#c9ccd2;max-width:46em}
+footer{padding:28px 0 40px;color:var(--cinza);font-size:14px}
+@media(max-width:900px){.hero,.dois,.telas{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:28px}}
+@media(max-width:600px){.faixa{padding:0 20px}.numeros{grid-template-columns:minmax(0,1fr)}.numero{border-left:0;border-top:1px solid var(--linha)}.numero:first-child{border-top:0}
+  .passos{grid-template-columns:minmax(0,1fr)}.barra{grid-template-columns:minmax(0,1fr) auto}.barra .trilho{grid-column:1/-1;grid-row:2}main section{padding:40px 0}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="regua" aria-hidden="true"></div>
+  <div class="faixa">
+    <p class="marca">Beta Tecnologia · Projeto de automação com IA</p>
+    <div class="hero">
+      <div>
+        <h1>Conciliação bancária com IA</h1>
+        <p class="lead">O extrato do banco e a planilha da empresa, lado a lado. A conciliação casa os lançamentos sozinha, explica a diferença do saldo no centavo e mostra só o que precisa de atenção.</p>
+        <div class="botoes">
+          <a class="botao principal" href="../" data-demo>Testar a demonstração</a>
+          <a class="botao" href="#resultados">Ver os resultados</a>
+        </div>
+      </div>
+      <img class="capa" src="../docs/capa.png" width="1600" height="900" alt="Capa do projeto: a ponte do saldo previsto ao saldo do banco, item por item, e a tela Revisar no celular com um par para conferir">
+    </div>
+  </div>
+</header>
+
+<main class="faixa">
+  <section>
+    <div class="dois">
+      <div>
+        <h2>O problema</h2>
+        <p>Todo fim de mês alguém abre o extrato do banco de um lado e a planilha de contas do outro, e confere linha por linha.</p>
+        <p>O banco mostra o lote da maquininha já sem a taxa, a parcela do cartão 30 dias depois, o Pix com o nome abreviado, dois boletos pagos de uma vez. Nada bate de primeira, e a diferença que sobra no saldo vira horas de procura ou dinheiro que escapa sem ninguém ver.</p>
+      </div>
+      <div>
+        <h2>A solução</h2>
+        <p>Uma conciliação que faz esse trabalho sozinha. Ela entende as regras do dinheiro de uma loja de verdade: maquininha, taxas, parcelas, juros, descontos e pagamentos agrupados.</p>
+        <p>O que bate vai direto para os conciliados. O que tem alguma dúvida vai para revisão, com o motivo. O que sobrou vira uma lista do que resolver, e o saldo previsto fecha com o saldo do banco no centavo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que você ganha</h2>
+    <div class="numeros">
+      <div class="numero"><b>Horas de volta</b><span>Os 35 lançamentos do mês de exemplo são casados com 41 contas em poucos segundos.</span></div>
+      <div class="numero"><b>Dinheiro que não escapa</b><span>Cliente que pagou a menos, conta lançada duas vezes, tarifa que ninguém viu: tudo aparece com o valor e o que fazer.</span></div>
+      <div class="numero"><b>Fechamento sem susto</b><span>A diferença entre o saldo previsto e o saldo do banco aparece explicada item por item, pronta para a contabilidade.</span></div>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Veja funcionando, em 85 segundos</h2>
+    <video controls preload="metadata" poster="../docs/demo-capa.png" width="1280" height="720" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--linha);background:#141517"><source src="../docs/demo.mp4" type="video/mp4"></video>
+    <p class="nota" style="margin-top:10px">Gravado na própria demonstração, com os dados fictícios da loja de exemplo. As legendas estão no vídeo.</p>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como funciona, em 5 passos</h2>
+    <ol class="passos">
+      <li><b>1</b><strong>Enviar</strong><span>O extrato em OFX, CSV ou PDF e a planilha de contas a receber e a pagar, em Excel ou CSV.</span></li>
+      <li><b>2</b><strong>Revisar</strong><span>Os pares com alguma dúvida, como um nome abreviado, aparecem com o motivo. Você responde se estão certos.</span></li>
+      <li><b>3</b><strong>Conciliados</strong><span>Tudo o que bateu, com o jeito como casou: lote do débito, crédito com taxa, parcela, juros, agrupado.</span></li>
+      <li><b>4</b><strong>Pendências</strong><span>O que sobrou no banco ou na planilha, com o motivo e o que fazer em cada item.</span></li>
+      <li><b>5</b><strong>Painel</strong><span>O saldo explicado no centavo e a planilha em Excel com tudo separado.</span></li>
+    </ol>
+    <p style="margin-top:22px"><a class="botao principal" href="../" data-demo>Abrir a demonstração</a></p>
+    <p class="nota">Na demonstração, toque em "Testar com os exemplos": uma loja fictícia com o mês de dezembro inteiro já carregado.</p>
+  </section>
+
+  <section id="resultados">
+    <h2>Resultados medidos</h2>
+    <p>Cada caso de exemplo tem uma resposta certa guardada junto com os dados, e um teste automático compara o resultado com ela, par por par.</p>
+    <div class="numeros">
+      <div class="numero destaque"><b>99,97%</b><span>das conciliações certas em 250 meses novos, gerados ao acaso (53.382 de 53.400)</span></div>
+      <div class="numero"><b>31 de 31</b><span>com a IA real nos exemplos, nenhuma conciliação errada e as 7 pendências apontadas certo</span></div>
+      <div class="numero"><b>No centavo</b><span>o saldo previsto fecha com o saldo do banco, item por item, em todos os formatos de arquivo</span></div>
+    </div>
+    <div class="barras">
+      <div class="barra"><span>Só as regras</span><span class="trilho"><i style="width:83%"></i></span><span class="v">cerca de 83%</span></div>
+      <div class="barra"><span>Regras e semelhança de nomes</span><span class="trilho"><i style="width:99.97%"></i></span><span class="v">99,97%</span></div>
+      <div class="barra"><span>Regras e IA, nos exemplos</span><span class="trilho"><i style="width:100%;background:var(--ponteiro)"></i></span><span class="v">31 de 31</span></div>
+    </div>
+    <p class="nota" style="margin-top:14px">Cada mês do teste tem outra loja, outro banco, outro jeito de escrever o histórico, outras taxas e os mesmos tipos de caso difícil. Extratos reais podem trazer situações novas, que pedem ajuste.</p>
+  </section>
+
+  <section>
+    <div class="dois">
+      <div>
+        <h2>Por que confiar nos números</h2>
+        <p>A IA é boa para entender nomes, mas pode errar uma conta. Por isso ela nunca tem a última palavra: cada sugestão dela passa por uma conferência no código antes de entrar.</p>
+        <p>A soma tem que fechar, os lançamentos têm que existir e estar livres, entrada não se mistura com saída, e o nome precisa apontar para o cliente certo. O que não passa é recusado e continua como pendência.</p>
+      </div>
+      <div class="exemplo">
+        <h3>Exemplo dos dados de teste</h3>
+        <p>O banco mostra um Pix de <code>PADARIA EXEMPLO LTDA</code> de R$ 830,00. Na planilha não existe nenhuma conta com esse valor.</p>
+        <p>A IA percebeu que eram duas faturas da mesma padaria, pagas juntas, e o código conferiu a soma antes de aceitar:</p>
+        <p class="soma">Fatura 0451 R$ 450,00 + Fatura 0467 R$ 380,00 = R$ 830,00</p>
+        <p class="nota">O par entra em Revisar com esse motivo, para a pessoa confirmar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>As telas</h2>
+    <p>Todos os dados são fictícios: a loja, o banco, a maquininha e os clientes foram inventados para o projeto.</p>
+    <div class="telas">
+      <figure><img src="../docs/tela-revisar.png" width="1280" height="800" alt="Aba Revisar: aviso explicando os pares com dúvida e um par do Pix de Maria S Oliveira com a pergunta Este par está certo" loading="lazy"><figcaption><b>Revisar.</b> Cada par com dúvida mostra o motivo e a pergunta "Este par está certo?".</figcaption></figure>
+      <figure><img src="../docs/tela-conciliados.png" width="1280" height="800" alt="Aba Conciliados: tabela com o lançamento do banco, a conta da planilha e como casou" loading="lazy"><figcaption><b>Conciliados.</b> O que bateu, com o jeito como casou e a diferença de valor, quando há.</figcaption></figure>
+      <figure><img src="../docs/tela-pendencias.png" width="1280" height="860" alt="Aba Pendências: o que sobrou no banco e na planilha, com o motivo e o que fazer" loading="lazy"><figcaption><b>Pendências.</b> Tarifas, estornos, contas não recebidas e lançamentos duplicados, cada um com o que fazer.</figcaption></figure>
+      <figure><img src="../docs/tela-painel.png" width="1280" height="820" alt="Painel: saldo final no banco, saldo previsto, diferença toda explicada, taxas da maquininha e precisão nos exemplos" loading="lazy"><figcaption><b>Painel.</b> Os números do mês, a precisão e o caminho do saldo previsto até o saldo do banco.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="dois">
+      <div>
+        <h2>Tecnologias</h2>
+        <div class="tags"><span>JavaScript</span><span>Leitura de OFX, CSV, PDF e Excel</span><span>API do Claude (Anthropic)</span><span>Saída estruturada em JSON</span><span>Node.js</span><span>Testes automáticos</span></div>
+        <p style="margin-top:16px">A conciliação roda no próprio navegador: os arquivos não saem do computador de quem usa. Na demonstração pública, os casos difíceis usam a semelhança de nomes. Numa instalação para cliente, a IA entra por um servidor próprio, com a chave da API protegida.</p>
+      </div>
+      <div>
+        <h2>Para quem serve</h2>
+        <p>Escritórios contábeis que conciliam a conta de vários clientes todo mês, lojas e comércios que vendem na maquininha, e prestadores de serviço que controlam o que recebem numa planilha.</p>
+        <p>Dá para adaptar ao banco, à planilha e ao sistema que a empresa já usa, e às regras do negócio, como taxas e prazos de cada maquininha.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="cta">
+  <div class="faixa">
+    <h2>Quer fechar o mês sem procurar diferença no extrato?</h2>
+    <p>Esta conciliação pode ser adaptada à rotina da sua empresa: o seu banco, a sua planilha ou sistema, e as regras de taxas e prazos do seu negócio.</p>
+    <div class="botoes"><a class="botao principal" href="../" data-demo>Testar a demonstração</a></div>
+  </div>
+</section>
+<footer class="faixa">Projeto demonstrativo da Beta Tecnologia com dados fictícios. Nenhum dado real de empresa ou pessoa foi usado.</footer>
+</body>
+</html>
