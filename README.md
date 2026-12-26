@@ -6,7 +6,7 @@ O extrato do banco e a planilha da empresa, lado a lado. A conciliação casa os
 
 - **Demonstração:** https://renatosuenaga8-maker.github.io/conciliacao-bancaria/ (toque em "Testar com os exemplos")
 - **Página do projeto:** https://renatosuenaga8-maker.github.io/conciliacao-bancaria/projeto/
-- **Vídeo (85 s, com legendas):** [docs/demo.mp4](docs/demo.mp4)
+- **Vídeo (100 s, narrado, com legendas):** [docs/demo.mp4](docs/demo.mp4)
 
 Projeto de demonstração com dados fictícios: a loja, o banco, a maquininha e os clientes foram inventados.
 
